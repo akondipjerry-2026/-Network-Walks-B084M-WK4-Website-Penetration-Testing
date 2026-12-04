@@ -1,105 +1,206 @@
+Website Penetration Testing Report
 
-Week 4 Penetration Testing Report
+Project: Week 4 – Website Penetration Testing
+Training Programme: NetworkWALKS
+Batch: B084M
+Assessment Type: Educational Penetration Testing Exercise
+Prepared by: Akondip Jerry Ebai
+Date: Friday 4th December 2026
+
 
 1. Introduction
 
-This report documents the findings from the NetworkWALKS Week 4 website penetration-testing exercise.
+This report presents the activities and findings from a website penetration-testing exercise carried out as part of the NetworkWALKS Cybersecurity Training Programme.
 
-The assessment focused on identifying website security weaknesses, examining their potential impact and understanding how multiple vulnerabilities can connect to expose sensitive information.
+The purpose of the exercise was to understand how weaknesses in a web application, file protection, and server configuration could expose sensitive information.
 
-2. Assessment Objectives
+The assessment followed a sequence of activities, beginning with reconnaissance and initial access testing, followed by PDF password-security testing, metadata analysis, and the identification of an exposed backup directory.
 
-The main objectives were to:
+The exercise helped demonstrate how separate security weaknesses can be connected and how they may contribute to a larger security risk.
 
-1. Examine the website's publicly discoverable structure.
-2. Assess authentication security.
-3. Understand SQL injection vulnerabilities.
-4. Examine the security of password-protected PDF documents.
-5. Inspect document metadata.
-6. Identify risks associated with exposed directories and database backups.
-7. Recommend appropriate security improvements.
+2. Objectives
 
-3. Methodology
+The main objectives of the assessment were to:
 
-The assessment followed four milestones:
+1. Perform reconnaissance to identify publicly discoverable website information and directories.
+2. Examine the login functionality for weaknesses such as username enumeration and SQL injection.
+3. Understand the security of password-protected PDF documents.
+4. Examine document metadata for information that could reveal internal details.
+5. Identify risks associated with exposed directories and database backup files.
+6. Document the findings and provide appropriate security recommendations.
 
-3.1 Initial Access and Reconnaissance
+3. Scope of Assessment
 
-This stage involved examining publicly available website information, locating the login interface and evaluating authentication weaknesses.
+The assessment focused on the authorised training environment and the website components included in the Week 4 practical exercise.
 
-The exercise covered username enumeration and SQL injection risks.
+The areas examined included:
 
-3.2 PDF Security Analysis
+- Publicly accessible website information.
+- Patient portal login functionality.
+- Password-protected PDF documents provided through the exercise.
+- PDF metadata.
+- Server directory configuration.
+- Exposure of database backup files.
 
-This stage focused on PDF hash extraction and password recovery using wordlists.
+The exercise was conducted for educational purposes within the scope authorised by the training programme.
 
-It also involved using "qpdf" to create an unlocked PDF copy for further examination.
+4. Methodology
 
-3.3 Deep Reconnaissance
+The assessment followed a structured approach based on the four milestones provided in the training exercise.
 
-This stage involved inspecting document metadata with ExifTool and examining the security implications of publicly accessible directories and database backups.
+4.1 Reconnaissance and Initial Access
 
-3.4 Reporting
+The first stage involved gathering information about the website and identifying directories that could provide useful information for the assessment.
 
-The final stage involved documenting the identified weaknesses, assessing their potential impact and preparing security recommendations.
+The website's "robots.txt" file was examined because it can contain directory paths that search engines are instructed not to index.
 
-4. Summary of Findings
+The identified login area was then examined to understand how the application responded to different login inputs.
 
-The following findings were identified in the training exercise:
+Username enumeration and SQL injection weaknesses were investigated as part of the authorised lab exercise.
 
-No.| Identified Vulnerability| Risk Level
-1| Username enumeration| Medium
-2| SQL injection affecting login authentication| Critical
-3| Unauthorised exposure of protected PDF reports| High
-4| Weak PDF passwords| High
-5| Sensitive information in PDF metadata| Medium
-6| Exposed backup directory and directory listing| Critical
-7| Confidential information exposed through a database backup| Critical
+Reason for this approach: Reconnaissance helps identify possible entry points before further testing. Examining login behaviour helps determine whether the application reveals account information or handles user input insecurely.
 
-5. Potential Security Impact
+4.2 PDF Password-Security Assessment
 
-The identified weaknesses demonstrated several potential security consequences:
+The second stage focused on the password protection applied to PDF documents supplied in the exercise.
 
-1. Authentication weaknesses can expose account information and undermine access controls.
-2. SQL injection can compromise the security of database-backed applications.
-3. Weak document passwords can make protected files vulnerable to password recovery attempts.
-4. Document metadata can unintentionally reveal internal information.
-5. Publicly accessible backup files can expose confidential organisational records.
-6. Multiple weaknesses can combine to create a much greater security risk than individual findings suggest.
+PDF hashes were extracted using the NetworkWALKS Hash Calculator. Password-recovery tools and wordlists were then used in the training exercise to assess whether the document passwords were sufficiently strong.
 
-6. Security Recommendations
+An unlocked copy of a document was prepared for the next stage of analysis.
 
-The following measures are recommended:
+Reason for this approach: Extracting a hash allows password-strength testing without directly changing the original protected document. This exercise demonstrated why common or predictable passwords provide weak protection.
 
-No.| Vulnerability| Recommended Remediation
-1| Username enumeration| Use consistent authentication error messages.
-2| SQL injection| Implement parameterised queries and prepared statements.
-3| PDF exposure| Enforce proper document access controls.
-4| Weak PDF passwords| Use strong, unique passwords and appropriate encryption.
-5| Metadata exposure| Remove unnecessary metadata before distributing documents.
-6| Directory listing| Disable directory listing and remove unnecessary public files.
-7| Database backup exposure| Store backups outside publicly accessible directories and restrict access.
+4.3 Deep Reconnaissance and Metadata Analysis
+
+The third stage involved examining document metadata using ExifTool.
+
+Metadata can contain information such as an author's name, software details, and comments. In the training exercise, metadata provided a clue about a potentially forgotten backup directory.
+
+This clue was compared with information identified during the earlier reconnaissance stage.
+
+The exercise also examined the risk created by directory listing and publicly exposed backup files.
+
+Reason for this approach: Files can contain information that is not immediately visible when opened normally. Metadata analysis can reveal internal information, while reviewing directory configuration helps identify files that should not be publicly accessible.
+
+4.4 Reporting and Remediation
+
+The final stage involved organising the identified vulnerabilities, assessing their severity, and proposing security recommendations.
+
+The purpose was to communicate the risks clearly and explain how the identified weaknesses could be addressed.
+
+5. Findings and Vulnerability Analysis
+
+The following findings are based on the results documented in the training solution. The descriptions below are generalised for this learning report.
+
+5.1 Username Enumeration
+
+Description:
+The login application returned different error messages depending on whether the username existed. This behaviour could allow an unauthorised person to identify valid user accounts.
+
+Potential Impact:
+An attacker could use the information to identify valid usernames and make further attempts against those accounts.
+
+Risk Severity: Medium
+
+Recommendation:
+Use a consistent login error message for incorrect usernames and passwords. Avoid revealing whether an account exists.
+
+5.2 SQL Injection
+
+Description:
+The login functionality was found to handle user input insecurely. The training exercise demonstrated that this weakness could affect the application's database query and allow the login process to be bypassed.
+
+Potential Impact:
+SQL injection can expose or manipulate database information and may allow unauthorised access to application functions or data.
+
+Risk Severity: Critical
+
+Recommendation:
+Use prepared statements and parameterised queries. Validate input appropriately and avoid constructing database queries by directly combining them with user input.
+
+5.3 Inadequate Protection of PDF Documents
+
+Description:
+The exercise showed that PDF documents available through the portal were protected by passwords, but the surrounding access controls and password strength required further examination.
+
+Potential Impact:
+If document access controls are weak, confidential documents may be exposed to people who should not have access to them.
+
+Risk Severity: High
+
+Recommendation:
+Apply proper access controls to sensitive documents. Store them outside publicly accessible web directories where possible and use strong, unique passwords where password protection is required.
+
+5.4 Weak PDF Passwords
+
+Description:
+The password-security exercise demonstrated that some PDF passwords could be recovered using wordlists. This indicated that the passwords were predictable.
+
+Potential Impact:
+Unauthorised individuals who obtain the protected files may be able to recover their passwords and access their contents.
+
+Risk Severity: High
+
+Recommendation:
+Use strong, unique passwords that are not based on common words or predictable patterns. Review how sensitive documents are protected and distributed.
+
+5.5 Sensitive PDF Metadata
+
+Description:
+Metadata analysis revealed internal information within a PDF document, including author-related information and a comment referring to a backup location.
+
+Potential Impact:
+Metadata may reveal internal names, technical details, or information about the organisation's systems. Such information could assist further reconnaissance.
+
+Risk Severity: Medium
+
+Recommendation:
+Review and remove unnecessary metadata from documents before distributing them externally.
+
+5.6 Exposed Backup Directory
+
+Description:
+The exercise identified a backup directory where directory listing was enabled. This configuration allowed the contents of the directory to be viewed.
+
+Potential Impact:
+Exposed directories may reveal backup files and other resources that were not intended for public access.
+
+Risk Severity: Critical
+
+Recommendation:
+Disable directory listing on web servers. Remove old backup files from public web directories and store backups in secure locations with restricted access.
+
+5.7 Exposure of Confidential Database Information
+
+Description:
+The training solution demonstrated that a database backup file was accessible through the exposed directory. The backup contained confidential organisational information.
+
+Potential Impact:
+Exposure of database backups can lead to unauthorised disclosure of sensitive records and other confidential information.
+
+Risk Severity: Critical
+
+Recommendation:
+Never store database backups in publicly accessible web directories. Restrict access to backup files, remove unnecessary copies, and protect stored backups appropriately.
+
+6. Overall Security Assessment
+
+The exercise demonstrated how multiple weaknesses can combine to create a serious security problem.
+
+The most significant risks identified in the training solution were SQL injection, an exposed backup directory, and the exposure of confidential database information. Other findings included username enumeration, weak PDF passwords, inadequate document protection, and sensitive metadata.
+
+The findings show why web application security should not focus on only one component. Login functionality, document protection, metadata, and server configuration all contribute to the overall security of a system.
 
 7. Conclusion
 
-The Week 4 exercise demonstrated how weaknesses in authentication, document security, metadata handling and server configuration can connect to create serious security exposures.
+The Week 4 penetration-testing exercise provided practical experience in website reconnaissance, identifying web application weaknesses, examining PDF password protection, analysing metadata, and understanding the risks associated with exposed backup files.
 
-It also reinforced the importance of structured reconnaissance, vulnerability assessment, risk analysis and clear reporting in penetration testing.
+It also demonstrated the importance of documenting vulnerabilities, explaining their potential impact, assigning appropriate severity levels, and recommending corrective measures.
 
-The exercise provided practical exposure to several cybersecurity tools and techniques while highlighting the importance of protecting sensitive information.
+Overall, the exercise strengthened my understanding of how different security weaknesses can be connected and how a structured penetration-testing process can help organisations identify and address security risks.
 
-8. Learning Outcome
+8. Acknowledgements
 
-This project strengthened my understanding of how to approach a website penetration-testing assessment systematically, identify security weaknesses, evaluate their potential impact and recommend appropriate remediation measures.
+I would like to appreciate Sir Waqas Karim (CCEI) and the NetworkWALKS team for providing the training materials, guidance, and practical exercises that supported this learning experience.
 
-Training: NetworkWALKS
-Batch: B084M
-Week: 4
-
-9. Acknowledgements
-
-Special thanks to Sir Waqas Karim (CCEI) and the NetworkWALKS team for their guidance and practical cybersecurity training.
-
----
-
-Security Notice: This report is an educational summary. Confidential documents, patient information, passwords, personal records and database contents are intentionally excluded. Testing must only be conducted with explicit authorisation.
+Security and Privacy Note: This report is a learning document based on an authorised training exercise. Sensitive files, credentials, personal information, and confidential database records have intentionally been excluded.
