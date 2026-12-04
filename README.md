@@ -9,9 +9,11 @@ Project Focus: Website Penetration Testing
 
 This project involved a practical website penetration-testing exercise focused on identifying security weaknesses and understanding how vulnerabilities can expose sensitive information.
 
-The assessment followed four main milestones, starting with initial reconnaissance and authentication testing, followed by PDF security analysis, deeper reconnaissance and the preparation of a penetration-testing report.
+The assessment followed four main milestones, starting with initial reconnaissance and authentication testing, followed by PDF security analysis, deeper reconnaissance, and the preparation of a penetration-testing report.
 
 2. Project Objectives
+
+The main objectives of this project were to:
 
 1. Understand the importance of reconnaissance during penetration testing.
 2. Identify authentication weaknesses and username enumeration.
@@ -34,7 +36,7 @@ Activities included:
 3. Locating the patient portal login page.
 4. Studying username enumeration through differences in authentication responses.
 5. Examining SQL injection as an authentication security weakness.
-6. Understanding the security implications of unauthorised access to protected resources.
+6. Understanding how authentication weaknesses can expose protected resources.
 
 3.2 Milestone 2: PDF Security and Password Recovery
 
@@ -64,7 +66,7 @@ Activities included:
 
 The final milestone involved bringing the findings together in a structured penetration-testing report.
 
-The report covered the identified security weaknesses, their potential impact and recommendations for improving the website's security.
+The report covered the identified security weaknesses, their potential impact, and recommendations for improving the website's security.
 
 4. Tools and Technologies
 
@@ -72,8 +74,8 @@ No.| Tool| Purpose
 1| Linux Terminal| Command-line operations
 2| Web Browser| Website inspection
 3| NetworkWALKS Hash Calculator| PDF hash extraction
-4| NetworkWALKS Password Cracker| Wordlist-based password recovery exercise
-5| John the Ripper| Password recovery with wordlists
+4| NetworkWALKS Password Cracker| Wordlist-based password recovery
+5| John the Ripper| Password recovery using wordlists
 6| qpdf| PDF decryption
 7| ExifTool| Metadata inspection
 8| wget| File retrieval
@@ -107,7 +109,7 @@ The exercise highlighted several important security practices:
 
 This repository documents an educational cybersecurity training exercise.
 
-Sensitive documents, patient information, passwords, personal records and confidential database contents are intentionally excluded.
+Sensitive documents, patient information, passwords, personal records, and confidential database contents are intentionally excluded.
 
 Screenshots and other supporting materials should be reviewed and redacted before publication. All security testing must be performed only in environments where explicit authorisation has been granted.
 
