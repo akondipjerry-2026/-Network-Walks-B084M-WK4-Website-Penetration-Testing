@@ -74,11 +74,11 @@ No.| Tool| Purpose
 1| Linux Terminal| Command-line operations
 2| Web Browser| Website inspection
 3| NetworkWALKS Hash Calculator| PDF hash extraction
-4| NetworkWALKS Password Cracker| Wordlist-based password recovery
-5| John the Ripper| Password recovery using wordlists
-6| qpdf| PDF decryption
+4| NetworkWALKS Password Cracker| Wordlist-based password recovery exercise
+5| John the Ripper| Password recovery with wordlists
+6| "qpdf"| PDF decryption
 7| ExifTool| Metadata inspection
-8| wget| File retrieval
+8| "wget"| File retrieval
 
 5. Key Learning Outcomes
 
